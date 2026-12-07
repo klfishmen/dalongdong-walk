@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大龍峒漫步導覽（1→6 逛街路線）— 3D 立體紙雕</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8e0cf; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font: 13px/1.3 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+          color: #fff6e4; opacity: .88; letter-spacing: .04em; pointer-events: none; text-shadow: 0 1px 3px #4a321d; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "../../" } }</script>
+</head>
+<body>
+<div class="hint" id="hint">大龍峒漫步導覽（1→6 逛街路線）— 點擊畫面可啟用音效，或使用方向鍵／WASD 接手散步</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
