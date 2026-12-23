@@ -1,6 +1,5 @@
-// Dalongdong Stroll Route (大龍峒 1->6 逛街導覽路線)
-// Female protagonist walks continuously through:
-//   1. 大龍市場 -> 2. 保安宮 -> 3. 大龍夜市 -> 4. 臺北孔廟 -> 5. 四十四坎舊街遺址 -> 6. 大龍國小
+// Dalongdong Stroll Route (大龍峒 1->12 逛街導覽路線)
+// Female protagonist walks continuously through 12 Dalongdong landmarks.
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import {
@@ -28,7 +27,7 @@ import {
 const H = createHarness({
   ground: COLORS.paper,
   stock: COLORS.stock,
-  bounds: { x0: -48, x1: 48, z0: -46, z1: 48 },
+  bounds: { x0: -68, x1: 72, z0: -62, z1: 64 },
   heroHeight: 2.8,
   view: {
     pitch: 44,
@@ -39,8 +38,8 @@ const H = createHarness({
     follow: [0, -1.6],
   },
   testView: { dist: 16, target: [-2.5, 1.8, -1.5] },
-  walkArea: { x0: -26, x1: 24, z0: -24, z1: 24 },
-  camBox: { x0: -22, x1: 20, z0: -18, z1: 20 },
+  walkArea: { x0: -38, x1: 52, z0: -34, z1: 34 },
+  camBox: { x0: -32, x1: 44, z0: -26, z1: 26 },
   subject: HERO_START,
   play: true,
   autoOpen: false,
@@ -57,15 +56,15 @@ const H = createHarness({
     ground: '#CBBFA9',
     skyIntensity: 0.44,
     leak: COLORS.shadowLeak,
-    shadowExtent: 42,
+    shadowExtent: 64,
     mapSize: 4096,
     softness: 0.25,
     maxPenumbra: 1.3,
   },
   lens: {
     haze: COLORS.haze,
-    hazeStart: 36,
-    hazeEnd: 98,
+    hazeStart: 48,
+    hazeEnd: 132,
     hazeAmount: 0.22,
     focusBand: 0.36,
     ramp: 0.28,
@@ -86,6 +85,7 @@ const chongqingLine = P2.pathLine(STREETS.chongqing.ctrl, { step: 0.5 });
 const hamiLine = P2.pathLine(STREETS.hami.ctrl, { step: 0.45 });
 const dalongLine = P2.pathLine(STREETS.dalong.ctrl, { step: 0.45 });
 const kulunLine = P2.pathLine(STREETS.kulun.ctrl, { step: 0.5 });
+const yumenLine = P2.pathLine(STREETS.yumen.ctrl, { step: 0.5 });
 const routeLine = P2.pathLine(WALK_ROUTE_PTS, { step: 0.72 });
 const secondaryLines = STREETS.secondary.map((s) => ({
   width: s.width,
@@ -116,8 +116,8 @@ H.printGround(({ g, ppu, X, Z, rnd: grnd, washes, torn, bandOf, line, drifts, wa
     g.stroke();
     g.restore();
   };
-  for (const cx of [-16.5, -8.5, 2.6, 13.5]) drawCrease(cx, -44, cx, 44, true);
-  for (const cz of [-9.4, 1.5, 10.6]) drawCrease(-46, cz, 46, cz, false);
+  for (const cx of [-16.5, -8.5, 2.6, 13.5, 24.5, 36.0]) drawCrease(cx, -60, cx, 60, true);
+  for (const cz of [-9.4, 1.5, 10.6]) drawCrease(-64, cz, 68, cz, false);
 
   // Secondary lanes
   g.save();
@@ -134,6 +134,7 @@ H.printGround(({ g, ppu, X, Z, rnd: grnd, washes, torn, bandOf, line, drifts, wa
     [hamiLine.pts, STREETS.hami.halfWidth],
     [dalongLine.pts, STREETS.dalong.halfWidth],
     [kulunLine.pts, STREETS.kulun.halfWidth],
+    [yumenLine.pts, STREETS.yumen.halfWidth],
   ];
   for (const [pts, hw] of roadRibbons) {
     torn(bandOf(pts, hw + 0.18), COLORS.roadEdge, 'rgba(255,250,242,0.7)');
@@ -206,15 +207,21 @@ H.printGround(({ g, ppu, X, Z, rnd: grnd, washes, torn, bandOf, line, drifts, wa
   // (1) Dalong Market
   rectPad(-11.8, -11.5, 5.4, 3.8, P2.rgba('#DCE4DF', 0.85), P2.rgba(COLORS.market, 0.7), 0.09);
 
-  // (2) Baoan Temple courtyard
+  // (2) Red House Period Museum courtyard
+  rectPad(-11.0, -6.2, 3.6, 2.8, P2.rgba('#EFE0DC', 0.9), P2.rgba(COLORS.redHouse, 0.75), 0.08);
+
+  // (3) Baoan Temple courtyard
   rectPad(-2.5, -3.2, 6.8, 5.4, P2.rgba('#E6DCCB', 0.92), P2.rgba(COLORS.baoan, 0.85), 0.1);
   rectPad(-2.5, -1.1, 4.8, 1.6, P2.rgba('#EFE5D2', 0.95), P2.rgba(COLORS.baoan, 0.75), 0.07);
   rectPad(-2.5, -2.2, 0.9, 3.8, P2.rgba(COLORS.baoan, 0.25), P2.rgba(COLORS.street, 0.65), 0.05);
 
-  // (3) Dalong Night Market ground apron along south Dalong St.
+  // (4) Baoan Lin-Sheng Garden courtyard
+  rectPad(-2.5, 5.2, 4.8, 3.6, P2.rgba('#E4E8DF', 0.9), P2.rgba(COLORS.linSheng, 0.75), 0.09);
+
+  // (5) Dalong Night Market ground apron along south Dalong St.
   rectPad(2.6, 14.5, 6.4, 4.6, P2.rgba('#DFD3C5', 0.88), P2.rgba(COLORS.nightNeon, 0.7), 0.09);
 
-  // (4) Taipei Confucius Temple courtyard & crescent pond (泮池)
+  // (7) Taipei Confucius Temple courtyard & crescent pond (泮池)
   rectPad(8.6, 6.2, 6.2, 5.6, P2.rgba('#EEDBD4', 0.9), P2.rgba(COLORS.confucius, 0.8), 0.1);
   const panPts = Array.from({ length: 24 }, (_, i) => {
     const a = (i / 23) * Math.PI;
@@ -228,11 +235,23 @@ H.printGround(({ g, ppu, X, Z, rnd: grnd, washes, torn, bandOf, line, drifts, wa
     density: 0.9,
   });
 
-  // (5) 44-Kan Historic Site corner stone apron
+  // (8) 44-Kan Historic Site corner stone apron
   rectPad(4.8, 2.0, 2.6, 1.8, P2.rgba('#EADBC8', 0.9), P2.rgba(COLORS.shophouse, 0.7), 0.08);
 
-  // (6) Dalong Elementary School courtyard & red-green running track
+  // (9) Shuren Academy courtyard
+  rectPad(8.2, -4.4, 3.8, 3.2, P2.rgba('#EFE2D5', 0.9), P2.rgba(COLORS.shuren, 0.75), 0.08);
+
+  // (10) Dalong Elementary School courtyard & red-green running track
   rectPad(13.5, -4.5, 6.2, 4.4, P2.rgba('#E8E4DC', 0.9), P2.rgba(COLORS.school, 0.72), 0.09);
+
+  // (11) Linji Huguo Zen Temple courtyard
+  rectPad(21.2, 8.2, 4.8, 4.6, P2.rgba('#E6E2D8', 0.92), P2.rgba(COLORS.linji, 0.78), 0.09);
+
+  // (12) Taipei Expo Park Yuanshan plaza & flowerbeds (2x scale)
+  rectPad(32.2, 5.8, 12.8, 13.6, P2.rgba('#DFEBDC', 0.9), P2.rgba(COLORS.expo, 0.78), 0.12);
+  rectPad(32.2, 9.8, 9.2, 2.8, P2.rgba('#F2D5D0', 0.88), P2.rgba(COLORS.redHouse, 0.6), 0.08);
+  rectPad(32.2, 1.8, 9.2, 2.8, P2.rgba('#F5E6B8', 0.88), P2.rgba(COLORS.baoan, 0.6), 0.08);
+  rectPad(32.2, 5.8, 9.6, 3.6, P2.rgba('#EBF3E8', 0.92), P2.rgba(COLORS.expo, 0.55), 0.07);
   g.save();
   const tx = X(14.2), tz = Z(-3.55), rx = 1.85 * ppu, rz = 0.9 * ppu;
   g.fillStyle = P2.rgba(COLORS.school, 0.72);
@@ -626,21 +645,27 @@ function buildFemaleHeroDoll() {
   return g;
 }
 
-// ---- 5. Landmarks (1..6 Matching Photos & Map Order) -----------------------------------------------------------------
+// ---- 5. Landmarks (1..12 Matching Dalongdong Smart Tour Map) ---------------------------------------------------------
+const stopById = (id) => STOPS.find((s) => s.id === id);
 const CUE_HANDLES = {
   trees: [],
   market: [],
+  redHouse: [],
   baoan: [],
+  linSheng: [],
   nightMarket: [],
   confucius: [],
   fortyFourKan: [],
+  shuren: [],
   school: [],
+  linji: [],
+  expo: [],
 };
 const LIFE_ANCHORS = { incense: [], nightSteam: [] };
 
 // 1. 大龍市場 (Twin residential towers + 3F concrete market podium + green awnings)
 function buildDalongMarket() {
-  const [mx, , mz] = STOPS[0].pos;
+  const [mx, , mz] = stopById('market').pos;
   const opts = H.cardOpts(mx, mz);
 
   const podium = boxFold({
@@ -725,7 +750,7 @@ function buildDalongMarket() {
 
 // 2. 臺北大龍峒保安宮
 function buildBaoanTemple() {
-  const [bx, , bz] = STOPS[1].pos;
+  const [bx, , bz] = stopById('baoanTemple').pos;
   const opts = H.cardOpts(bx, bz);
 
   const plinthShape = [[-2.2, 0], [2.2, 0], [2.2, 0.42], [1.45, 0.42], [1.2, 0.7], [-1.2, 0.7], [-1.45, 0.42], [-2.2, 0.42]];
@@ -889,7 +914,7 @@ function buildBaoanTemple() {
 
 // 3. 大龍夜市 (Photo-matched dark bronze 大龍夜市商圈 pylon sign + glowing night food stalls & signs along south Dalong St.)
 function buildDalongNightMarket() {
-  const [nx, , nz] = STOPS[2].pos; // [2.6, 0, 14.5]
+  const [nx, , nz] = stopById('nightMarket').pos; // [2.6, 0, 14.5]
   const opts = H.cardOpts(nx, nz);
 
   // Entrance totem pylon ("大龍夜市商圈" dark bronze tower with circular golden badge & lit strip)
@@ -1001,7 +1026,7 @@ function buildDalongNightMarket() {
 
 // 4. 臺北孔廟 (Ochre-gold roof, cobalt blue frieze, 7-tier spire, vermilion East/West wings & Wanren wall)
 function buildConfuciusTemple() {
-  const [cx, , cz] = STOPS[3].pos; // [8.6, 0, 6.2]
+  const [cx, , cz] = stopById('confuciusTemple').pos; // [8.6, 0, 5.6]
   const opts = H.cardOpts(cx, cz);
 
   const dacheng = boxFold({
@@ -1088,7 +1113,7 @@ function buildConfuciusTemple() {
 
 // 5. 四十四坎舊街遺址 (Photo-matched black stone monument stele "四十四坎舊址" + brick & yellow-tile heritage wall + shrubs at corner)
 function buildFortyFourKanSite() {
-  const [kx, , kz] = STOPS[4].pos; // [4.8, 0, 1.9]
+  const [kx, , kz] = stopById('fortyFourKan').pos; // [4.8, 0, 1.9]
   const opts = H.cardOpts(kx, kz);
 
   // Heritage brick courtyard wall with yellow glazed tile ridge & stone lattice windows
@@ -1146,7 +1171,7 @@ function buildFortyFourKanSite() {
 
 // 6. 大龍國小 (Washed pebble facade + red-brick trim bands + arches + stone gate + red/green oval track + Six-Row dancers)
 function buildDalongSchool() {
-  const [sx, , sz] = STOPS[5].pos; // [13.5, 0, -4.4]
+  const [sx, , sz] = stopById('dalongSchool').pos; // [13.5, 0, -4.4]
   const opts = H.cardOpts(sx, sz);
 
   const gateShape = [[-0.82, 0], [-0.4, 0], [-0.4, 0.72], [0.4, 0.72], [0.4, 0], [0.82, 0], [0.82, 1.42], [0.65, 1.54], [-0.65, 1.54], [-0.82, 1.42]];
@@ -1204,6 +1229,160 @@ function buildDalongSchool() {
   CUE_HANDLES.school.push(H.popup(null, null, { node: wing, height: 2.85, x: sx + 0.3, z: sz - 1.5, order: 7.4 }));
 }
 
+// 2. 小紅厝月經博物館 (Two-story red-brick heritage house with warm timber doorway)
+function buildRedHouseMuseum() {
+  const [rx, , rz] = stopById('redHouse').pos;
+  const opts = H.cardOpts(rx, rz);
+  const house = boxFold({
+    w: 2.2,
+    d: 1.5,
+    wallH: 1.65,
+    roofH: 0.72,
+    overhang: 0.14,
+    paper: H.paper,
+    seed: 701,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.redHouse, { arches: 2, trimHex: COLORS.cream }),
+      gable: makeBrickWallPaint(COLORS.redHouse, { arches: 1, trimHex: COLORS.cream }),
+      roof: makeShingleRoofPaint(COLORS.roofDark, COLORS.terracotta, 4),
+    },
+  });
+  CUE_HANDLES.redHouse.push(H.popup(null, null, { node: house, height: 2.38, x: rx, z: rz, order: 2.2 }));
+}
+
+// 4. 保安宮鄰聖苑 (Cultural courtyard pavilion across Hami St. from Baoan Temple)
+function buildLinShengGarden() {
+  const [lx, , lz] = stopById('linSheng').pos;
+  const opts = H.cardOpts(lx, lz);
+  const hall = boxFold({
+    w: 3.1,
+    d: 1.75,
+    wallH: 1.85,
+    roofH: 0.8,
+    overhang: 0.18,
+    paper: H.paper,
+    seed: 711,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.plaster, { arches: 3, trimHex: COLORS.linSheng }),
+      gable: makeBrickWallPaint(COLORS.plaster, { arches: 1, trimHex: COLORS.linSheng }),
+      roof: makeShingleRoofPaint(COLORS.jadeGreen, COLORS.baoan, 4),
+    },
+  });
+  CUE_HANDLES.linSheng.push(H.popup(null, null, { node: hall, height: 2.65, x: lx, z: lz + 0.25, order: 3.8 }));
+}
+
+// 9. 樹人書院文昌祠 (Traditional Minnan red-tile academy north of Hami St.)
+function buildShurenAcademy() {
+  const [ax, , az] = stopById('shurenAcademy').pos;
+  const opts = H.cardOpts(ax, az);
+  const academy = boxFold({
+    w: 2.65,
+    d: 1.65,
+    wallH: 1.75,
+    roofH: 0.88,
+    overhang: 0.22,
+    paper: H.paper,
+    seed: 721,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.shuren, { arches: 3, trimHex: COLORS.cream }),
+      gable: (P) => P.fill(COLORS.plaster),
+      roof: makeShingleRoofPaint(COLORS.terracotta, COLORS.confuciusGold, 4),
+    },
+  });
+  CUE_HANDLES.shuren.push(H.popup(null, null, { node: academy, height: 2.65, x: ax, z: az, order: 6.8 }));
+}
+
+// 11. 臨濟護國禪寺 (Japanese-style dark-tile timber main hall + bell tower near Yuanshan)
+function buildLinjiTemple() {
+  const [tx, , tz] = stopById('linjiTemple').pos;
+  const opts = H.cardOpts(tx, tz);
+  const mainHall = boxFold({
+    w: 3.2,
+    d: 2.1,
+    wallH: 2.0,
+    roofH: 1.15,
+    overhang: 0.28,
+    paper: H.paper,
+    seed: 731,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.plaster, { arches: 3, trimHex: COLORS.linji }),
+      gable: (P) => P.fill(COLORS.wood),
+      roof: makeShingleRoofPaint('#3D3834', '#5A524B', 5),
+    },
+  });
+  CUE_HANDLES.linji.push(H.popup(null, null, { node: mainHall, height: 3.15, x: tx, z: tz - 0.3, order: 8.2 }));
+
+  const bellTower = boxFold({
+    w: 1.1,
+    d: 1.1,
+    wallH: 1.9,
+    roofH: 0.65,
+    overhang: 0.18,
+    paper: H.paper,
+    seed: 735,
+    print: opts,
+    paints: {
+      front: (P) => P.gradient(COLORS.wood, COLORS.linji, 0.2),
+      gable: (P) => P.fill(COLORS.wood),
+      roof: makeShingleRoofPaint('#3D3834', COLORS.stone, 3),
+    },
+  });
+  CUE_HANDLES.linji.push(H.popup(null, null, { node: bellTower, height: 2.55, x: tx + 1.95, z: tz + 0.9, order: 8.4 }));
+}
+
+// 12. 花博公園圓山園區 (2x scale: Grand Expo Pavilion + side hall + lush trees & flowerbed plaza)
+function buildExpoPark() {
+  const [ex, , ez] = stopById('expoPark').pos;
+  const opts = H.cardOpts(ex, ez);
+  const pavilion = boxFold({
+    w: 7.2,
+    d: 4.0,
+    wallH: 2.6,
+    roofH: 1.8,
+    overhang: 0.45,
+    paper: H.paper,
+    seed: 741,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.cream, { arches: 6, trimHex: COLORS.expo }),
+      gable: (P) => P.fill(COLORS.cream),
+      roof: makeShingleRoofPaint(COLORS.expo, COLORS.foliageB, 6),
+    },
+  });
+  CUE_HANDLES.expo.push(H.popup(null, null, { node: pavilion, height: 4.4, x: ex + 0.6, z: ez, order: 9.0 }));
+
+  const sideWing = boxFold({
+    w: 4.2,
+    d: 2.6,
+    wallH: 1.8,
+    roofH: 1.1,
+    overhang: 0.28,
+    paper: H.paper,
+    seed: 743,
+    print: opts,
+    paints: {
+      front: makeBrickWallPaint(COLORS.plaster, { arches: 4, trimHex: COLORS.expo }),
+      gable: (P) => P.fill(COLORS.plaster),
+      roof: makeShingleRoofPaint(COLORS.foliageB, COLORS.cream, 4),
+    },
+  });
+  CUE_HANDLES.expo.push(H.popup(null, null, { node: sideWing, height: 2.9, x: ex - 2.4, z: ez - 3.6, order: 9.05 }));
+
+  for (const [dx, dz, h, w, col, sd] of [
+    [-4.6, -4.4, 3.4, 2.8, COLORS.foliageA, 745],
+    [ 4.8, -4.6, 3.6, 3.0, COLORS.foliageB, 746],
+    [ 4.8,  4.4, 3.5, 2.9, COLORS.foliageA, 747],
+    [-4.4,  4.4, 3.2, 2.6, COLORS.foliageB, 748],
+    [ 0.2,  5.2, 3.0, 2.5, COLORS.foliageA, 749],
+  ]) {
+    CUE_HANDLES.expo.push(H.popup(...makeBanyanTree(h, w, col, sd), { x: ex + dx, z: ez + dz, cross: true, sway: 0.75, order: 9.1 }));
+  }
+}
+
 function buildContextTrees() {
   const treeSpots = [
     [-14.3, -8.8, 2.3, 1.9, COLORS.foliageA, 601],
@@ -1216,8 +1395,10 @@ function buildContextTrees() {
     [ 4.6,  -1.4, 2.5, 2.1, COLORS.foliageA, 608],
     [ 6.1,   2.1, 1.9, 1.6, COLORS.foliageB, 609], // shrub beside 44-Kan stele
     [11.4,   7.8, 2.5, 2.1, COLORS.foliageA, 610],
-    [10.8,  -5.4, 2.5, 2.1, COLORS.foliageB, 611],
+    [10.8,  -7.2, 2.5, 2.1, COLORS.foliageB, 611],
     [16.2,  -6.2, 2.4, 2.0, COLORS.foliageA, 612],
+    [18.8,   5.8, 2.4, 2.0, COLORS.foliageA, 613],
+    [25.6,   2.4, 2.4, 2.0, COLORS.foliageB, 614],
   ];
   for (const [x, z, h, w, col, sd] of treeSpots) {
     CUE_HANDLES.trees.push(H.popup(...makeBanyanTree(h, w, col, sd), { x, z, cross: true, sway: 0.75, order: 1.0 }));
@@ -1245,11 +1426,16 @@ if (flags.TEST) {
 } else {
   buildContextTrees();
   buildDalongMarket();
+  buildRedHouseMuseum();
   buildBaoanTemple();
+  buildLinShengGarden();
   buildDalongNightMarket();
   buildConfuciusTemple();
   buildFortyFourKanSite();
+  buildShurenAcademy();
   buildDalongSchool();
+  buildLinjiTemple();
+  buildExpoPark();
 }
 
 // ---- 6. Living World (paper-life.js) --------------------------------------------------------------------------------
@@ -1259,7 +1445,7 @@ const life = createLife({
   heroHeight: 2.6,
   seed: 88,
   wind: [0.92, 0.38],
-  box: { w: 36, d: 34, h: 8.0 },
+  box: { w: 86, d: 52, h: 8.0 },
 });
 life.fallers({ count: 32, cut: 'leaf', colors: [COLORS.foliageA, COLORS.foliageB, COLORS.baoan], size: [0.15, 0.23], land: 7 });
 life.flock({ size: 5, height: 4.4, colors: [COLORS.cream, '#E5DCCB'] });
@@ -1289,11 +1475,16 @@ if (!flags.TEST) {
   H.cue(0.02, () => H.fold(hero, true, 0));
   H.cue(0.10, () => CUE_HANDLES.trees.forEach((h, i) => H.fold(h, true, i * 0.04)));
   H.cue(0.18, () => CUE_HANDLES.market.forEach((h, i) => H.fold(h, true, i * 0.08)));
-  H.cue(4.50, () => CUE_HANDLES.baoan.forEach((h, i) => H.fold(h, true, i * 0.1)));
-  H.cue(10.8, () => CUE_HANDLES.nightMarket.forEach((h, i) => H.fold(h, true, i * 0.08)));
-  H.cue(14.8, () => CUE_HANDLES.confucius.forEach((h, i) => H.fold(h, true, i * 0.1)));
-  H.cue(18.2, () => CUE_HANDLES.fortyFourKan.forEach((h, i) => H.fold(h, true, i * 0.1)));
-  H.cue(20.6, () => CUE_HANDLES.school.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(1.60, () => CUE_HANDLES.redHouse.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(5.00, () => CUE_HANDLES.baoan.forEach((h, i) => H.fold(h, true, i * 0.1)));
+  H.cue(8.60, () => CUE_HANDLES.linSheng.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(12.2, () => CUE_HANDLES.nightMarket.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(16.0, () => CUE_HANDLES.confucius.forEach((h, i) => H.fold(h, true, i * 0.1)));
+  H.cue(21.2, () => CUE_HANDLES.fortyFourKan.forEach((h, i) => H.fold(h, true, i * 0.1)));
+  H.cue(23.8, () => CUE_HANDLES.shuren.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(26.4, () => CUE_HANDLES.school.forEach((h, i) => H.fold(h, true, i * 0.08)));
+  H.cue(29.8, () => CUE_HANDLES.linji.forEach((h, i) => H.fold(h, true, i * 0.1)));
+  H.cue(33.2, () => CUE_HANDLES.expo.forEach((h, i) => H.fold(h, true, i * 0.08)));
 }
 
 let manualWalk = false;
