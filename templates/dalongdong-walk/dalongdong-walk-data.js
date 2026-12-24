@@ -4,7 +4,7 @@
 //   5. 大龍夜市 -> 6. 萬仞宮牆 -> 7. 臺北孔廟 -> 8. 四十四坎舊街遺址 ->
 //   9. 樹人書院文昌祠 -> 10. 大龍國小 -> 11. 臨濟護國禪寺 -> 12. 花博公園圓山園區
 
-export const DURATION = 46.0;
+export const DURATION = 50.0;
 
 export const COLORS = {
   // Core watercolour paper & landmark palette
@@ -239,13 +239,13 @@ export const HERO_SCHEDULE = [
   { t: 35.0, x: 24.5,  z: 10.8 },  // Turn north onto Yumen St.
   { t: 36.2, x: 27.2,  z: 5.8 },   // 12. 花博公園圓山園區／捷運圓山站
   { t: 38.0, x: 27.2,  z: 5.8 },
-  { t: 39.0, x: 24.5,  z: 5.8 },   // Return loop north along Yumen St.
-  { t: 40.4, x: 24.5,  z: -2.4 },
-  { t: 41.6, x: 18.0,  z: -2.2 },
-  { t: 42.6, x: 18.0,  z: -9.5 },  // West along northern lane back to Dalong Market
-  { t: 44.2, x: 2.6,   z: -9.4 },
-  { t: 45.4, x: -11.8, z: -9.4 },
-  { t: 46.0, x: -14.2, z: -11.4 }, // Back at 1. 大龍市場 start
+  { t: 38.8, x: 24.5,  z: 5.8 },   // Return loop north along Yumen St. (<= 4.8 u/s)
+  { t: 40.6, x: 24.5,  z: -2.4 },
+  { t: 42.1, x: 18.0,  z: -2.2 },
+  { t: 43.7, x: 18.0,  z: -9.5 },  // West along northern lane back to Dalong Market
+  { t: 46.8, x: 2.6,   z: -9.4 },
+  { t: 49.5, x: -11.8, z: -9.4 },
+  { t: 50.0, x: -14.2, z: -11.4 }, // Back at 1. 大龍市場 start
 ];
 
 export const HERO_START = [HERO_SCHEDULE[0].x, HERO_SCHEDULE[0].z];
