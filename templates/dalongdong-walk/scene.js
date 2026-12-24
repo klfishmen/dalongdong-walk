@@ -1334,50 +1334,186 @@ function buildLinjiTemple() {
   CUE_HANDLES.linji.push(H.popup(null, null, { node: bellTower, height: 2.55, x: tx + 1.95, z: tz + 0.9, order: 8.4 }));
 }
 
-// 12. 花博公園圓山園區 (2x scale: Grand Expo Pavilion + side hall + lush trees & flowerbed plaza)
+// 12. 花博公園圓山園區 ＋ 捷運圓山站 (Photo-matched elevated concrete viaduct, round piers, red concourse, orange-tile palace roof with circular gable windows, MRT train, plus Expo Park trees)
 function buildExpoPark() {
   const [ex, , ez] = stopById('expoPark').pos;
   const opts = H.cardOpts(ex, ez);
-  const pavilion = boxFold({
+  const stationGroup = new THREE.Group();
+
+  // 4 concrete viaduct piers supporting the elevated track (open underneath)
+  for (const px of [-4.4, -1.5, 1.5, 4.4]) {
+    const pier = boxFold({
+      w: 0.72,
+      d: 2.2,
+      wallH: 1.92,
+      roofH: 0.04,
+      overhang: 0.02,
+      paper: H.paper,
+      seed: 738,
+      print: opts,
+      paints: {
+        front: (P) => P.gradient('#CFC8B9', '#A8A194', 0.12),
+        gable: (P) => P.gradient('#C5BEB0', '#9E978A', 0.12),
+        roof: (P) => P.fill('#CFC8B9'),
+      },
+    });
+    pier.position.set(px, 0, 0);
+    stationGroup.add(pier);
+  }
+
+  // Ground-level station concourse with signature red/terracotta accent wall & entrance
+  const concourse = boxFold({
     w: 7.2,
-    d: 4.0,
-    wallH: 2.6,
-    roofH: 1.8,
-    overhang: 0.45,
+    d: 1.45,
+    wallH: 1.55,
+    roofH: 0.08,
+    overhang: 0.06,
     paper: H.paper,
     seed: 741,
     print: opts,
     paints: {
-      front: makeBrickWallPaint(COLORS.cream, { arches: 6, trimHex: COLORS.expo }),
-      gable: (P) => P.fill(COLORS.cream),
-      roof: makeShingleRoofPaint(COLORS.expo, COLORS.foliageB, 6),
+      front: (P) => {
+        P.gradient(COLORS.redHouse, P2.shade(COLORS.redHouse, -0.18), 0.1);
+        P.parts((gg, ink) => {
+          gg.fillStyle = ink('#2A2724');
+          D.rect(gg, -1.6, 0.06, 3.2, 1.05, 0.03);
+          gg.fillStyle = ink('#ECE4D4');
+          D.rect(gg, -1.8, 1.12, 3.6, 0.16, 0.02);
+        });
+      },
+      gable: (P) => P.gradient(COLORS.redHouse, '#8D332E', 0.12),
+      roof: (P) => P.fill('#B8B1A5'),
     },
   });
-  CUE_HANDLES.expo.push(H.popup(null, null, { node: pavilion, height: 4.4, x: ex + 0.6, z: ez, order: 9.0 }));
+  concourse.position.set(0, 0, -1.0);
+  stationGroup.add(concourse);
 
-  const sideWing = boxFold({
-    w: 4.2,
-    d: 2.6,
-    wallH: 1.8,
-    roofH: 1.1,
-    overhang: 0.28,
+  // Elevated concrete viaduct girder deck (extending past station ends)
+  const viaduct = boxFold({
+    w: 12.8,
+    d: 4.5,
+    wallH: 0.36,
+    roofH: 0.02,
+    overhang: 0.04,
+    paper: H.paper,
+    seed: 740,
+    print: opts,
+    paints: {
+      front: (P) => P.gradient('#DAD3C4', '#B5AEA0', 0.1),
+      gable: (P) => P.gradient('#CFC8B9', '#A8A194', 0.1),
+      roof: (P) => P.gradient('#CEC7B8', '#B8B1A3', 0.08),
+    },
+  });
+  viaduct.position.set(0, 1.92, 0);
+  stationGroup.add(viaduct);
+
+  // Taipei Metro train (white/silver body + blue stripe + dark window band) on the elevated track
+  const train = boxFold({
+    w: 10.8,
+    d: 0.7,
+    wallH: 0.74,
+    roofH: 0.08,
+    overhang: 0.02,
+    paper: H.paper,
+    seed: 744,
+    print: opts,
+    paints: {
+      front: (P) => {
+        P.gradient('#F7F5F0', '#E2DDD3', 0.08);
+        P.parts((gg, ink) => {
+          gg.fillStyle = ink('#2D63B8');
+          D.rect(gg, -5.2, 0.12, 10.4, 0.14, 0.02);
+          gg.fillStyle = ink('#2B3642');
+          for (let i = -9; i <= 9; i++) {
+            D.rect(gg, i * 0.52 - 0.18, 0.34, 0.36, 0.24, 0.02);
+          }
+        });
+      },
+      gable: (P) => {
+        P.gradient('#EAE6DD', '#D0CBC0', 0.08);
+        P.parts((gg, ink) => {
+          gg.fillStyle = ink('#2D63B8');
+          D.rect(gg, -0.3, 0.12, 0.6, 0.14, 0.02);
+          gg.fillStyle = ink('#2B3642');
+          D.rect(gg, -0.24, 0.34, 0.48, 0.24, 0.02);
+        });
+      },
+      roof: (P) => P.fill('#D6D2C9'),
+    },
+  });
+  train.position.set(0, 2.28, -1.78);
+  stationGroup.add(train);
+
+  // Upper palace-style station roof (orange glazed tiles + gray stone ridge)
+  const stationRoof = boxFold({
+    w: 10.8,
+    d: 2.5,
+    wallH: 1.35,
+    roofH: 1.7,
+    overhang: 0.44,
+    paper: H.paper,
+    seed: 742,
+    print: opts,
+    paints: {
+      front: (P) => P.gradient('#D4CEC4', '#B5AEA3', 0.1),
+      gable: (P) => P.gradient('#C7BEB2', '#A89F93', 0.1),
+      roof: makeShingleRoofPaint('#D48832', '#B5AEA2', 7),
+    },
+  });
+  stationRoof.position.set(0, 2.28, 0.3);
+  stationGroup.add(stationRoof);
+
+  // Circular moon-gate windows on both south & north gable ends
+  const circlePts = Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2;
+    return [Math.cos(a) * 0.56, 0.56 + Math.sin(a) * 0.56];
+  });
+  for (const [gx, gy] of [[5.45, Math.PI / 2], [-5.45, -Math.PI / 2]]) {
+    const moonGate = makeCard(circlePts, {
+      ...opts,
+      thickness: 0.08,
+      paint: (P) => {
+        P.fill('#E6DFD2');
+        P.parts((gg, ink) => {
+          gg.fillStyle = ink('#2E343B');
+          gg.beginPath();
+          gg.arc(0, 0.56, 0.42, 0, Math.PI * 2);
+          gg.fill();
+        });
+      },
+    });
+    moonGate.position.set(gx, 2.68, 0.3);
+    moonGate.rotation.y = gy;
+    stationGroup.add(moonGate);
+  }
+
+  // Raised central tiered palace ridge cap
+  const centerTier = boxFold({
+    w: 4.4,
+    d: 1.9,
+    wallH: 0.45,
+    roofH: 0.95,
+    overhang: 0.3,
     paper: H.paper,
     seed: 743,
     print: opts,
     paints: {
-      front: makeBrickWallPaint(COLORS.plaster, { arches: 4, trimHex: COLORS.expo }),
-      gable: (P) => P.fill(COLORS.plaster),
-      roof: makeShingleRoofPaint(COLORS.foliageB, COLORS.cream, 4),
+      front: (P) => P.fill('#C4BCB0'),
+      gable: (P) => P.fill('#AEA69A'),
+      roof: makeShingleRoofPaint('#DFA33A', '#B5AEA2', 5),
     },
   });
-  CUE_HANDLES.expo.push(H.popup(null, null, { node: sideWing, height: 2.9, x: ex - 2.4, z: ez - 3.6, order: 9.05 }));
+  centerTier.position.set(0, 4.75, 0.3);
+  stationGroup.add(centerTier);
+
+  CUE_HANDLES.expo.push(H.popup(null, null, { node: stationGroup, height: 6.1, x: ex + 1.2, z: ez, yaw: Math.PI / 2, order: 9.0 }));
 
   for (const [dx, dz, h, w, col, sd] of [
     [-4.6, -4.4, 3.4, 2.8, COLORS.foliageA, 745],
-    [ 4.8, -4.6, 3.6, 3.0, COLORS.foliageB, 746],
-    [ 4.8,  4.4, 3.5, 2.9, COLORS.foliageA, 747],
     [-4.4,  4.4, 3.2, 2.6, COLORS.foliageB, 748],
-    [ 0.2,  5.2, 3.0, 2.5, COLORS.foliageA, 749],
+    [-3.8,  0.2, 3.0, 2.5, COLORS.foliageA, 749],
+    [ 4.2, -5.2, 3.4, 2.8, COLORS.foliageB, 746],
+    [ 4.2,  5.2, 3.3, 2.7, COLORS.foliageA, 747],
   ]) {
     CUE_HANDLES.expo.push(H.popup(...makeBanyanTree(h, w, col, sd), { x: ex + dx, z: ez + dz, cross: true, sway: 0.75, order: 9.1 }));
   }
@@ -1501,6 +1637,7 @@ const BGM_OFFSET = 10.0;
 const BGM_BASE_VOL = 0.68;
 const bgm = new Audio('./audio/bgm.mp3');
 bgm.preload = 'auto';
+bgm.loop = true;
 bgm.volume = BGM_BASE_VOL;
 let bgmPendingSeek = null;
 
@@ -1521,15 +1658,14 @@ bgm.addEventListener('loadedmetadata', () => {
 });
 
 function startBgmFromTourTime(tourTime = 0) {
-  if (tourTime >= DURATION + 0.8) return;
   bgm.volume = BGM_BASE_VOL;
-  seekBgm(BGM_OFFSET + Math.max(0, Math.min(DURATION, tourTime)));
+  seekBgm(BGM_OFFSET + (tourTime % DURATION));
   bgm.play().catch(() => {});
 }
 
 function ensureBgmPlaying() {
-  const t = window.__papercraft?.time || 0;
-  if (bgm.paused && t < DURATION + 0.8) {
+  const t = (window.__papercraft?.time || 0) % DURATION;
+  if (bgm.paused) {
     startBgmFromTourTime(t);
   }
 }
@@ -1695,17 +1831,17 @@ function setupOverlayUI() {
   });
 
   const proj = new THREE.Vector3();
-  return (t) => {
+  return (loopT, totalT = loopT) => {
     const rect = H.renderer.domElement.getBoundingClientRect();
     if (timeBadge) {
-      timeBadge.textContent = `${Math.min(DURATION, t).toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      timeBadge.textContent = `${loopT.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
     }
     for (const item of labelItems) {
       const { stop, el, worldPos } = item;
       proj.copy(worldPos).project(H.camera);
       const inView = proj.z < 1 && Math.abs(proj.x) <= 1.08 && Math.abs(proj.y) <= 1.08;
-      const revealed = t >= Math.max(0, stop.tStart - 1.2);
-      const isActive = t >= stop.tStart && t <= stop.tEnd;
+      const revealed = totalT >= DURATION || loopT >= Math.max(0, stop.tStart - 1.2);
+      const isActive = loopT >= stop.tStart && loopT <= stop.tEnd;
       el.classList.toggle('visible', inView && revealed);
       el.classList.toggle('active', inView && isActive);
       if (inView) {
@@ -1722,31 +1858,16 @@ const updateLabels = setupOverlayUI();
 
 H.onStep((t, dt) => {
   life.update(dt, H.target);
+  const loopT = t % DURATION;
   const api = window.__papercraft;
   if (!flags.TEST && !manualWalk && api?.heroPos) {
-    if (t <= DURATION + 0.3) {
-      const [tx, tz] = evalSchedule(t);
-      const dx = tx - api.heroPos.x;
-      const dz = tz - api.heroPos.z;
-      const dist = Math.hypot(dx, dz);
-      api.steer(dist > 0.22 ? dx : null, dist > 0.22 ? dz : null);
-    } else {
-      api.steer(null);
-    }
+    const [tx, tz] = evalSchedule(loopT);
+    const dx = tx - api.heroPos.x;
+    const dz = tz - api.heroPos.z;
+    const dist = Math.hypot(dx, dz);
+    api.steer(dist > 0.22 ? dx : null, dist > 0.22 ? dz : null);
   }
-  // Smooth fade-out at end of 24s stroll
-  if (!bgm.paused) {
-    if (t >= DURATION + 0.8) {
-      bgm.pause();
-      bgm.volume = BGM_BASE_VOL;
-    } else if (t > DURATION - 2.0) {
-      const k = Math.max(0, 1 - (t - (DURATION - 2.0)) / 2.8);
-      bgm.volume = BGM_BASE_VOL * k;
-    } else {
-      bgm.volume = BGM_BASE_VOL;
-    }
-  }
-  updateLabels(t);
+  updateLabels(loopT, t);
 });
 
 H.onRestart(() => {

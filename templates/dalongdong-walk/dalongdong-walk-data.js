@@ -4,7 +4,7 @@
 //   5. 大龍夜市 -> 6. 萬仞宮牆 -> 7. 臺北孔廟 -> 8. 四十四坎舊街遺址 ->
 //   9. 樹人書院文昌祠 -> 10. 大龍國小 -> 11. 臨濟護國禪寺 -> 12. 花博公園圓山園區
 
-export const DURATION = 38.0;
+export const DURATION = 46.0;
 
 export const COLORS = {
   // Core watercolour paper & landmark palette
@@ -193,6 +193,13 @@ export const WALK_ROUTE_PTS = [
   [24.5, 10.8],
   [24.5, 5.8],
   [27.2, 5.8],
+  [24.5, 5.8],
+  [24.5, -2.4],
+  [18.0, -2.2],
+  [18.0, -9.5],
+  [2.6, -9.4],
+  [-11.8, -9.4],
+  [-14.2, -11.4],
 ];
 
 // Timed hero walking schedule [t, x, z]
@@ -230,8 +237,15 @@ export const HERO_SCHEDULE = [
   { t: 32.6, x: 21.2,  z: 10.7 },  // 11. 臨濟護國禪寺
   { t: 34.2, x: 21.2,  z: 10.7 },
   { t: 35.0, x: 24.5,  z: 10.8 },  // Turn north onto Yumen St.
-  { t: 36.2, x: 27.2,  z: 5.8 },   // 12. 花博公園圓山園區
+  { t: 36.2, x: 27.2,  z: 5.8 },   // 12. 花博公園圓山園區／捷運圓山站
   { t: 38.0, x: 27.2,  z: 5.8 },
+  { t: 39.0, x: 24.5,  z: 5.8 },   // Return loop north along Yumen St.
+  { t: 40.4, x: 24.5,  z: -2.4 },
+  { t: 41.6, x: 18.0,  z: -2.2 },
+  { t: 42.6, x: 18.0,  z: -9.5 },  // West along northern lane back to Dalong Market
+  { t: 44.2, x: 2.6,   z: -9.4 },
+  { t: 45.4, x: -11.8, z: -9.4 },
+  { t: 46.0, x: -14.2, z: -11.4 }, // Back at 1. 大龍市場 start
 ];
 
 export const HERO_START = [HERO_SCHEDULE[0].x, HERO_SCHEDULE[0].z];
@@ -363,11 +377,11 @@ export const STOPS = [
     num: 12,
     id: 'expoPark',
     name: '花博公園圓山園區',
-    subtitle: '捷運圓山站旁・花海綠意終點',
+    subtitle: '捷運圓山站・橘瓦高架站體與花海',
     pos: [32.2, 0, 5.8],
     tStart: 34.5,
     tEnd: 38.0,
     color: COLORS.expo,
-    labelY: 6.4,
+    labelY: 7.4,
   },
 ];
