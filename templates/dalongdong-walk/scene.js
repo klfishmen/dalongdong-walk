@@ -1657,6 +1657,7 @@ bgm.addEventListener('loadedmetadata', () => {
   }
 });
 
+let isPaused = false;
 function startBgmFromTourTime(tourTime = 0) {
   bgm.volume = BGM_BASE_VOL;
   seekBgm(BGM_OFFSET + (tourTime % DURATION));
@@ -1664,11 +1665,20 @@ function startBgmFromTourTime(tourTime = 0) {
 }
 
 function ensureBgmPlaying() {
+  if (isPaused || document.hidden) return;
   const t = (window.__papercraft?.time || 0) % DURATION;
   if (bgm.paused) {
     startBgmFromTourTime(t);
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    bgm.pause();
+  } else if (!isPaused) {
+    ensureBgmPlaying();
+  }
+});
 
 H.renderer.domElement.addEventListener('pointerdown', ensureBgmPlaying);
 startBgmFromTourTime(0);
@@ -1743,7 +1753,7 @@ function setupOverlayUI() {
       gap: 10px;
       font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     }
-    #dd-replay {
+    #dd-replay, #dd-pause {
       cursor: pointer;
       background: #FAF5EA;
       color: #3A281A;
@@ -1754,7 +1764,7 @@ function setupOverlayUI() {
       font-weight: 600;
       box-shadow: 0 2px 6px rgba(58, 40, 26, 0.15);
     }
-    #dd-replay:hover { background: #F0E6D2; }
+    #dd-replay:hover, #dd-pause:hover { background: #F0E6D2; }
     #dd-time {
       background: rgba(250, 245, 234, 0.88);
       color: #5C4E41;
@@ -1803,17 +1813,37 @@ function setupOverlayUI() {
     btn.id = 'dd-replay';
     btn.type = 'button';
     btn.textContent = '▶ 重播逛街路線（含配樂與音效）';
+    const pauseBtn = document.createElement('button');
+    pauseBtn.id = 'dd-pause';
+    pauseBtn.type = 'button';
+    pauseBtn.textContent = '⏸ 暫停';
+    const syncPauseLabel = () => {
+      pauseBtn.textContent = isPaused ? '▶ 繼續' : '⏸ 暫停';
+    };
     btn.addEventListener('click', () => {
+      isPaused = false;
       manualWalk = false;
+      syncPauseLabel();
       H.renderer.domElement.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
       window.__papercraft?.restart();
       window.__papercraft?.resume();
       startBgmFromTourTime(0);
     });
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      syncPauseLabel();
+      if (isPaused) {
+        window.__papercraft?.pause?.();
+        bgm.pause();
+      } else {
+        window.__papercraft?.resume();
+        ensureBgmPlaying();
+      }
+    });
     timeBadge = document.createElement('div');
     timeBadge.id = 'dd-time';
     timeBadge.textContent = `0.0s / ${DURATION.toFixed(1)}s`;
-    hud.append(btn, timeBadge);
+    hud.append(btn, pauseBtn, timeBadge);
     document.body.appendChild(hud);
   }
 
